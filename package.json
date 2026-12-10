@@ -1,0 +1,22 @@
+{
+  "name": "lasi-xmd-firebase-bot",
+  "version": "1.0.0",
+  "description": "\ud835\udc81\ud835\udc82\ud835\udc93\ud835\udc82 \ud835\udc74\ud835\udc85 WhatsApp Bot \u2014 Firebase Realtime Database base",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "pair": "node pair.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.0-rc.9",
+    "axios": "^1.7.9",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "fs-extra": "^11.2.0",
+    "moment-timezone": "^0.5.46",
+    "pino": "^9.6.0"
+  }
+}
