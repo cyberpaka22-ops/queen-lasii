@@ -47,7 +47,7 @@ const cardContext = new AsyncLocalStorage();
 let cardThumbCache = null;
 let cardMediaCache = null;
 let cardMediaPending = null;
-const CARD_FOOTER = '© ᩏᴏᴡᴇʀᴅ ʙꪗ sʜᴀᴍɪᴋᴀ ᴅᴇɴᴜᴡᴀɴ 🎀';
+const CARD_FOOTER = '© 𝑺!𝒓𝒊𝒎𝒂𝒕𝒉 🧊';
 const CARD_MAX_CAPTION = 3000;
 
 function pdfEscape(value) {
@@ -88,7 +88,7 @@ async function getCardMedia(socket) {
                 cardThumbCache = thumb;
             }
         } catch (e) {
-            if (!cardThumbCache) console.warn('[LASI CARD] Thumbnail unavailable:', e.message);
+            if (!cardThumbCache) console.warn('[ZARA CARD] Thumbnail unavailable:', e.message);
             thumb = cardThumbCache;
         }
         const media = await prepareWAMessageMedia(
@@ -97,8 +97,8 @@ async function getCardMedia(socket) {
         );
         const doc = media.documentMessage;
         doc.mimetype = 'application/pdf';
-        doc.fileName = 'Lasi-xmd-Message.pdf';
-        doc.title = 'Lasi xmd';
+        doc.fileName = 'Zara-Md-Message.pdf';
+        doc.title = 'Zara Md';
         doc.pageCount = 1;
         if (thumb) doc.jpegThumbnail = thumb;
         const value = { documentMessage: doc };
@@ -313,7 +313,7 @@ const safeEqual = (a, b) => {
 const cfgOf = (n) => userConfigs.get(n) || config;
 
 /* Owner detection */
-const OWNER = '94766619363';
+const OWNER = '94740430151';
 const OWNER_REACT_EMOJI = '🪬';
 const jidNum = (j) => {
     if (!j) return '';
@@ -1300,7 +1300,7 @@ if (cmd === 'chreact') {
 
 *Ex.* \`${prefix}chreact https://whatsapp.com/channel/xxxx/123 🩷💛🤍\`
 
-> © ᩏᴏᴡᴇʀᴅ ʙꪗ sʜᴀᴍɪᴋᴀ ᴅᴇɴᴜᴡᴀɴ 🎀`
+> © 𝒁𝒂𝒓𝒂 | 𝑺𝒊𝒓𝒊𝒎𝒂𝒕𝒉 🍻`
         );
     }
 
@@ -1315,7 +1315,7 @@ if (cmd === 'chreact') {
 *Success :* ${r.ok} ✅
 *Failed :* ${r.fail} ❌
 
-> © ᩏᴏᴡᴇʀᴅ ʙꪗ sʜᴀᴍɪᴋᴀ ᴅᴇɴᴜᴡᴀɴ 🎀`
+> © 𝒁𝒂𝒓𝒂 | 𝑺𝒊𝒓𝒊𝒎𝒂𝒕𝒉 🍻`
     );
 }
 
@@ -1546,8 +1546,8 @@ async function onMessage(socket, n, msg, cache) {
             '',
             `🔰 Prefix: *${menuPrefix}*`,
             '',
-            '╭─❖ *ム 🧚🏻‍♂️"𝑄𝑢𝑒𝑒𝑛 𝐿𝑎𝑠𝑖𝑖 AI*',
-            `│ • Lasi <ඔයාගේ ප්‍රශ්නය>`,
+            '╭─❖ *ZARA AI*',
+            `│ • Zara <ඔයාගේ ප්‍රශ්නය>`,
             `│ • ${menuPrefix}aiconfirm yes`,
             `│ • ${menuPrefix}aicancel`,
             '╰──────────────',
@@ -1561,7 +1561,7 @@ async function onMessage(socket, n, msg, cache) {
             `│ • ${menuPrefix}online on/off`,
             '╰──────────────',
             '',
-            `> ${menuCfg.BOT_FOOTER || config.BOT_FOOTER || 'Lasi xmd'}`
+            `> ${menuCfg.BOT_FOOTER || config.BOT_FOOTER || 'Zara Md'}`
         ].join('\n');
         await socket.sendMessage(from, { text: menuBody }, { quoted: msg });
         return;
@@ -2290,7 +2290,7 @@ router.get('/', pairLimiter, async (req, res) => {
 });
 
 router.get('/ping', (req, res) => {
-    res.status(200).send({ status: 'active', message: '🎀 ǫᴜᴇᴇɴ ʟᴀsɪɪ </> is running', activesession: activeSockets.size });
+    res.status(200).send({ status: 'active', message: '👻 ǫᴜᴇᴇɴ ʜɪʀᴜ </> is running', activesession: activeSockets.size });
 });
 
 router.get('/brand', (req, res) => {
