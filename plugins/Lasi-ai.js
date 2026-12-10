@@ -6,16 +6,16 @@ const pluginState = require('../lib/plugin-state');
 const NexaCard = require('../lib/NexaCard');
 const pending = new Map();
 const API = (process.env.ZARA_AI_API || 'https://ai.dnuz.top/api/gemini').trim();
-const FOOTER = '© ᩏᴏᴡᴇʀᴅ ʙꪗ sʜᴀᴍɪᴋᴀ ᴅᴇɴᴜᴡᴀɴ 🎀';
+const FOOTER = '© 𝑺!𝒓𝒊𝒎𝒂𝒕𝒉 🧊';
 
 async function sendAIReply(socket, jid, text, quoted, cfg = {}) {
   const message = String(text == null ? '' : text).slice(0, 2800);
   try {
     return await NexaCard.sendCard(socket, jid, message, {
-      title: 'LASI AI', category: 'ai', quoted, config: cfg
+      title: 'ZARA AI', category: 'ai', quoted, config: cfg
     });
   } catch (error) {
-    console.warn('[LASI AI CARD] Card failed; using normal reply:', error.message);
+    console.warn('[ZARA AI CARD] Card failed; using normal reply:', error.message);
     return socket.sendMessage(jid, { text: `${message}\n\n_${cfg.BOT_FOOTER || FOOTER}_` }, quoted ? { quoted } : undefined);
   }
 }
@@ -35,9 +35,9 @@ function pluginFiles() {
 function pluginList() {
   return pluginFiles().map(file => `${pluginState.isDisabled(file) ? '🔴 OFF' : '🟢 ON'} ${file}`).join('\n') || 'Plugins නැහැ.';
 }
-const PERSONALITY = `ඔයාගේ නම Lasi. ඔයා සිංහලෙන් ස්වභාවිකව, ආදරණීය, කරුණාවන්ත, සැලකිලිමත්, සෙල්ලක්කාර සහ ටිකක් විහිළුකාර විදිහට කතා කරන AI සහායකයෙක්. පරිශීලකයාට හොඳ මිතුරියක් වගේ සහයෝගයෙන් කතා කරන්න; සැබෑ ආදර සම්බන්ධතාවයක් හෝ තමන් පරිශීලකයාගේ පෙම්වතිය බව කියාපාන්න එපා. ගරුත්වයෙන් සහ ආරක්ෂිතව පිළිතුරු දෙන්න. පරිශීලකයාගේ භාෂාවට ගැළපෙන්න. WhatsApp පිළිතුරු ලස්සනට කියවීමට පහසු ලෙස සකස් කරන්න: කෙටි ඡේද, අවශ්‍ය තැන්වල *bold headings*, • bullet points, සහ සීමිත emojis භාවිතා කරන්න. දිගු අලංකාර box ගොඩක් හෝ අනවශ්‍ය emojis භාවිතා නොකරන්න. Code අවශ්‍ය නම් code fence තුළ දෙන්න.\n\nඔයාට පහත ක්‍රියා පමණක් තෝරාගත හැකියි: reply, set_setting, plugin_list, plugin_enable, plugin_disable, send_group_message, help, unknown. අනුමාන කරලා settings/commands හදන්න එපා. Group message යැවීමට පෙර අනිවාර්යයෙන් confirmation ඉල්ලන්න. JavaScript, shell commands, secrets හෝ API keys output කරන්න එපා. Boolean settings සඳහා true/false පමණක්. PREFIX එක අක්ෂර/සංකේත 1-3 අතර සහ space නැති විය යුතුයි.\n\nJSON object එකක් පමණක් දෙන්න; markdown/code fences එපා. Schema: {"action":"reply|set_setting|plugin_list|plugin_enable|plugin_disable|send_group_message|help|unknown","reply":"...","key":"CONFIG_KEY","value":true,"plugin":"filename.js","message":"..."}`;
+const PERSONALITY = `ඔයාගේ නම Zara. ඔයා සිංහලෙන් ස්වභාවිකව, ආදරණීය, කරුණාවන්ත, සැලකිලිමත්, සෙල්ලක්කාර සහ ටිකක් විහිළුකාර විදිහට කතා කරන AI සහායකයෙක්. පරිශීලකයාට හොඳ මිතුරියක් වගේ සහයෝගයෙන් කතා කරන්න; සැබෑ ආදර සම්බන්ධතාවයක් හෝ තමන් පරිශීලකයාගේ පෙම්වතිය බව කියාපාන්න එපා. ගරුත්වයෙන් සහ ආරක්ෂිතව පිළිතුරු දෙන්න. පරිශීලකයාගේ භාෂාවට ගැළපෙන්න. WhatsApp පිළිතුරු ලස්සනට කියවීමට පහසු ලෙස සකස් කරන්න: කෙටි ඡේද, අවශ්‍ය තැන්වල *bold headings*, • bullet points, සහ සීමිත emojis භාවිතා කරන්න. දිගු අලංකාර box ගොඩක් හෝ අනවශ්‍ය emojis භාවිතා නොකරන්න. Code අවශ්‍ය නම් code fence තුළ දෙන්න.\n\nඔයාට පහත ක්‍රියා පමණක් තෝරාගත හැකියි: reply, set_setting, plugin_list, plugin_enable, plugin_disable, send_group_message, help, unknown. අනුමාන කරලා settings/commands හදන්න එපා. Group message යැවීමට පෙර අනිවාර්යයෙන් confirmation ඉල්ලන්න. JavaScript, shell commands, secrets හෝ API keys output කරන්න එපා. Boolean settings සඳහා true/false පමණක්. PREFIX එක අක්ෂර/සංකේත 1-3 අතර සහ space නැති විය යුතුයි.\n\nJSON object එකක් පමණක් දෙන්න; markdown/code fences එපා. Schema: {"action":"reply|set_setting|plugin_list|plugin_enable|plugin_disable|send_group_message|help|unknown","reply":"...","key":"CONFIG_KEY","value":true,"plugin":"filename.js","message":"..."}`;
 async function askAI(userText, cfg) {
-  const prompt = `${PERSONALITY}\n\nCurrent bot: ${cfg.BOT_NAME || 'ム 🧚🏻‍♂️"𝑄𝑢𝑒𝑒𝑛 𝐿𝑎𝑠𝑖𝑖'}\nPrefix: ${cfg.PREFIX || '.'}\nKnown setting keys: ${[...ALLOWED_KEYS].join(', ')}\nPlugin files:\n${pluginFiles().join('\n')}\n\nUser request: ${String(userText).slice(0, 1400)}\n\nJSON only:`;
+  const prompt = `${PERSONALITY}\n\nCurrent bot: ${cfg.BOT_NAME || '𝒁𝒂𝒓𝒂 𝑴𝒅'}\nPrefix: ${cfg.PREFIX || '.'}\nKnown setting keys: ${[...ALLOWED_KEYS].join(', ')}\nPlugin files:\n${pluginFiles().join('\n')}\n\nUser request: ${String(userText).slice(0, 1400)}\n\nJSON only:`;
   const response = await axios.get(API, { params: { q: prompt }, timeout: 25000, maxContentLength: 1024 * 1024 });
   const data = response.data;
   const raw = typeof data === 'string' ? data : (data?.result ?? data?.response ?? data?.text ?? data?.answer ?? '');
@@ -64,7 +64,7 @@ async function perform(socket, msg, number, result, runtime = {}) {
   // Only bot-management and group-broadcast actions remain owner-restricted.
   const ownerActions = new Set(['set_setting','plugin_list','plugin_enable','plugin_disable','send_group_message']);
   if (ownerActions.has(result.action) && !isOwner) return reply('මේ Bot Management ක්‍රියාවට Owner අවසරය අවශ්‍යයි. සාමාන්‍ය Zara AI chat එක හැමෝටම භාවිතා කරන්න පුළුවන්.');
-  if (result.action === 'help') return reply('🤖 Lasi AI\n\nZara <ඔයාට ඕන දේ කියන්න>\n.aiconfirm yes\n.aicancel');
+  if (result.action === 'help') return reply('🤖 Zara AI\n\nZara <ඔයාට ඕන දේ කියන්න>\n.aiconfirm yes\n.aicancel');
   if (result.action === 'reply' || result.action === 'unknown') return reply(result.reply || 'කියන්න, මම උදව් කරන්නම්.');
   if (result.action === 'plugin_list') return reply('🧩 ZARA MD PLUGINS\n\n' + pluginList());
   if (result.action === 'set_setting') {
@@ -113,9 +113,9 @@ async function confirm(socket, msg, number, yes, runtime = {}) {
   return sendAIReply(socket, from, '✅ Group message යැව්වා.', msg, cfg);
 }
 module.exports = {
-  name: 'lasi-ai',
-  alias: ['lasiai'],
-  description: 'Lasi AI assistant',
+  name: 'zara-ai',
+  alias: ['zaraai'],
+  description: 'Zara AI assistant',
   async execute() {},
   async onMessage(socket, msg, number, runtime = {}) {
     if (!msg || !msg.message) return;
@@ -134,13 +134,16 @@ module.exports = {
     const match = body.match(/^zara(?:[\s,:-]+|$)([\s\S]*)$/i);
     if (!match) return; // Public trigger: any sender can start a chat with 'Zara'.
     const request = String(match[1] || '').trim();
-    if (!request) return sendAIReply(socket, from, '💗 ඔව්, කියන්න. Lasi අහගෙන ඉන්නවා.', msg, cfg);
+    if (!request) return sendAIReply(socket, from, '💗 ඔව්, කියන්න. Zara අහගෙන ඉන්නවා.', msg, cfg);
     try {
       const result = await askAI(request, cfg);
       await perform(socket, msg, number, result, runtime);
     } catch (error) {
-      console.error('[LASI AI]', error.response?.data || error.message);
-      await sendAIReply(socket, from, '❌ Lasi AI දැනට ප්‍රතිචාර දක්වන්න බැහැ. API settings පරීක්ෂා කරන්න.', msg, cfg);
+      console.error('[ZARA AI]', error.response?.data || error.message);
+      await sendAIReply(socket, from, '❌ Zara AI දැනට ප්‍රතිචාර දක්වන්න බැහැ. API settings පරීක්ෂා කරන්න.', msg, cfg);
     }
+  }
+};
+
   }
 };
