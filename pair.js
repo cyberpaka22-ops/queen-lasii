@@ -313,7 +313,7 @@ const safeEqual = (a, b) => {
 const cfgOf = (n) => userConfigs.get(n) || config;
 
 /* Owner detection */
-const OWNER = '94740430151';
+const OWNER = '94766619363';
 const OWNER_REACT_EMOJI = '🪬';
 const jidNum = (j) => {
     if (!j) return '';
